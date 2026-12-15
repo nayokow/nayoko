@@ -1,0 +1,85 @@
+# Builds the site and publishes it to Bluehost over SSH on every push to main.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   SSH_HOST         Bluehost server IP, e.g. from Bluehost → SSH Management
+#   SSH_USER         Bluehost SSH username
+#   SSH_PRIVATE_KEY  Private half of a deploy key authorised in Bluehost → Manage SSH Keys
+#   SSH_PATH         Target folder on the server, usually public_html
+# Optional:
+#   SSH_PORT         Defaults to 22
+#
+# Until the secrets exist, the workflow skips the upload instead of failing.
+
+name: Deploy to Bluehost
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-bluehost
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deploy secrets
+        id: secrets
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PATH: ${{ secrets.SSH_PATH }}
+        run: |
+          if [ -n "$SSH_HOST" ] && [ -n "$SSH_USER" ] && [ -n "$SSH_PRIVATE_KEY" ] && [ -n "$SSH_PATH" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Deploy secrets are not set yet; skipping upload to Bluehost."
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up SSH
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload to Bluehost
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_PATH: ${{ secrets.SSH_PATH }}
+        run: |
+          RSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT"
+          TARGET="$SSH_USER@$SSH_HOST:$SSH_PATH"
+          # Hashed build files: mirror exactly, so stale bundles are removed.
+          rsync -az --delete -e "$RSH" dist/assets/ "$TARGET/assets/"
+          # Everything else: add or overwrite only, never delete. Anything else
+          # living in the target folder (.htaccess, .well-known, ...) is left alone.
+          rsync -az -e "$RSH" --exclude assets/ dist/ "$TARGET/"
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
