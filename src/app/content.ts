@@ -20,7 +20,7 @@ export const stats = [
 ];
 
 export const operated = ['ArcFusion.ai', 'Algoritma', 'Plug and Play Indonesia', 'Seekmi', 'Mindtific'];
-export const backed = ['Ajaib', 'Bukalapak', 'Kitalulus', 'Snapcart'];
+export const backed = ['Bukalapak', 'Ajaib (exited)', 'Sayurbox', 'Brankas', 'Kitalulus', 'UniFAH', 'Snapcart'];
 
 export const experience = [
   {
@@ -75,7 +75,7 @@ export const experience = [
 ];
 
 export const advisory =
-  'Venture Partner, Artesian VC. Early investor and advisor to Ajaib and Bukalapak; also Zipmex, Kitalulus, KitaHQ, Snapcart, Karta and Scotty.';
+  'Venture Partner, Artesian VC. Early investor and advisor to Bukalapak and Ajaib (exited); also Sayurbox, Brankas, Kitalulus, UniFAH, Zipmex, KitaHQ, Snapcart, Karta and Scotty.';
 
 export const education = 'B.A. Economics & Commerce, University of British Columbia — Trek Excellence Scholarship';
 

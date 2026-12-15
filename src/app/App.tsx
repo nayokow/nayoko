@@ -161,7 +161,7 @@ export default function App() {
             <p className="text-white/90 mb-4 max-w-4xl" style={{ fontFamily: inter, fontSize: 'clamp(1rem, 2vw, 1.25rem)', lineHeight: '1.6' }}>
               I build businesses from zero in new markets. Chief Commercial Officer at ArcFusion.ai.
               Co-founded and scaled Algoritma to exit. Launched Plug and Play in Indonesia.
-              Early investor in Ajaib &amp; Bukalapak.
+              Early investor in Bukalapak, Ajaib (exited), Sayurbox, Brankas, Kitalulus and UniFAH.
             </p>
             <p className="text-white/60 mb-10 max-w-4xl" style={{ fontFamily: inter, fontSize: 'clamp(0.9375rem, 1.6vw, 1.0625rem)', lineHeight: '1.7' }}>
               I also speak and teach on how organisations redesign their decisions, skills and workflows
@@ -423,7 +423,7 @@ export default function App() {
           {/* Featured podcast/media image full width */}
           <div className="mb-12">
             <div className="border border-white/20 hover:border-[#E70100] transition-all duration-300 overflow-hidden">
-              <img src={podcastImage} alt="Tech in Asia Conference" className="w-full h-[400px] object-cover" loading="lazy" />
+              <img src={podcastImage} alt="Tech in Asia Conference" className="block w-full h-auto" loading="lazy" />
             </div>
           </div>
 
@@ -437,8 +437,8 @@ export default function App() {
               { src: speakingPlugAndPlay, alt: 'GK Plug and Play Stage' },
               { src: speakingLiputan6, alt: 'Liputan6 TV Interview' },
             ].map((img) => (
-              <div key={img.alt} className="border border-white/20 hover:border-[#E70100] transition-all duration-300 overflow-hidden group">
-                <img src={img.src} alt={img.alt} className="w-full h-[280px] object-cover group-hover:opacity-90 transition-opacity duration-300" loading="lazy" />
+              <div key={img.alt} className="aspect-[3/2] bg-black border border-white/20 hover:border-[#E70100] transition-all duration-300 overflow-hidden group">
+                <img src={img.src} alt={img.alt} className="w-full h-full object-contain group-hover:opacity-90 transition-opacity duration-300" loading="lazy" />
               </div>
             ))}
           </div>
@@ -492,7 +492,7 @@ export default function App() {
 
           {/* Featured Publications Grid */}
           <div className="text-[#E70100] uppercase mb-8" style={eyebrow}>In the press</div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <div className="columns-1 md:columns-2 gap-8 mb-12">
             {[
               { src: prestigeArticle, alt: 'Prestige Magazine — 40 Under 40' },
               { src: businessArticle, alt: 'SWA Business Magazine Feature' },
@@ -500,16 +500,17 @@ export default function App() {
               { src: magazineArticle, alt: 'The Creators Magazine' },
               { src: marketeersArticle, alt: 'Marketeers Magazine Feature' },
             ].map((img) => (
-              <div key={img.alt} className="border border-white/20 hover:border-[#E70100] transition-all duration-300 overflow-hidden group">
-                <img src={img.src} alt={img.alt} className="w-full h-[320px] object-cover group-hover:opacity-90 transition-opacity duration-300" loading="lazy" />
-              </div>
+              <figure key={img.alt} className="mb-8 break-inside-avoid border border-white/20 hover:border-[#E70100] transition-all duration-300 group">
+                <img src={img.src} alt={img.alt} className="block w-full h-auto group-hover:opacity-90 transition-opacity duration-300" loading="lazy" />
+                <figcaption className="px-4 py-3 border-t border-white/20 text-white/60 uppercase" style={eyebrow}>{img.alt}</figcaption>
+              </figure>
             ))}
           </div>
 
           {/* Team Photo */}
           <div>
             <div className="border border-white/20 hover:border-[#E70100] transition-all duration-300 overflow-hidden">
-              <img src={teamAlgoritma} alt="Algoritma Data Science Team" className="w-full h-[400px] object-cover" loading="lazy" />
+              <img src={teamAlgoritma} alt="Algoritma Data Science Team" className="block w-full h-auto" loading="lazy" />
             </div>
             <div className="mt-4 text-white/40" style={{ fontFamily: mono, fontSize: '0.75rem', letterSpacing: '0.05em' }}>
               ALGORITMA DATA SCIENCE — CORPORATE TRAINING SESSION
