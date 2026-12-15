@@ -161,7 +161,7 @@ export default function App() {
             <p className="text-white/90 mb-4 max-w-4xl" style={{ fontFamily: inter, fontSize: 'clamp(1rem, 2vw, 1.25rem)', lineHeight: '1.6' }}>
               I build businesses from zero in new markets. Chief Commercial Officer at ArcFusion.ai.
               Co-founded and scaled Algoritma to exit. Launched Plug and Play in Indonesia.
-              Early investor in Ajaib &amp; Bukalapak.
+              Early investor in Bukalapak, Ajaib (exited), Sayurbox, Brankas, Kitalulus and UniFAH.
             </p>
             <p className="text-white/60 mb-10 max-w-4xl" style={{ fontFamily: inter, fontSize: 'clamp(0.9375rem, 1.6vw, 1.0625rem)', lineHeight: '1.7' }}>
               I also speak and teach on how organisations redesign their decisions, skills and workflows
