@@ -317,14 +317,15 @@ export default function App() {
             </div>
             <div className="lg:col-span-7 text-white/70 space-y-5" style={{ fontFamily: inter, fontSize: '1rem', lineHeight: '1.8' }}>
               <p>
-                Workflows were designed for a world where intelligence was scarce. Incentives still reward
-                the old behaviour. People are asked to adopt tools without being given new roles.
-                Adding a model to that system produces demos, not transformation.
+                Workflows were built for a world where intelligence was scarce. Incentives still pay for the old
+                behaviour. People get handed tools but not new jobs. Drop a model into that
+                system and you get demos, not transformation.
               </p>
               <p>
-                I teach the three layers together, because they move together. Agents change workflows,
-                workflows change roles, roles change the skills you need, and skills decide how much
-                autonomy you can safely hand to agents. Transformation moves at the speed of its slowest layer.
+                I teach all three layers at once, because they move together. Agents change workflows, workflows
+                change roles, roles change which skills you need, and your skills decide how
+                much autonomy you can safely give agents. So the whole thing goes only as fast
+                as its slowest layer.
               </p>
             </div>
           </div>
@@ -358,9 +359,9 @@ export default function App() {
                 Autonomy is earned, not configured.
               </p>
               <p className="text-white/60" style={{ fontFamily: inter, fontSize: '0.9375rem', lineHeight: '1.7' }}>
-                Self-driving cars climb defined levels of autonomy, each one earned with evidence.
-                Enterprise agents should too. Every step up is justified by accuracy, reversibility
-                and a clean audit trail.
+                Self-driving cars have defined levels of autonomy, and a car only moves up a level when there’s
+                evidence it’s earned it. Enterprise agents should work the same way. Each step
+                up has to be justified by accuracy, reversibility, and a clean audit trail.
               </p>
             </div>
             <div className="lg:col-span-8 border-t border-white/10">
