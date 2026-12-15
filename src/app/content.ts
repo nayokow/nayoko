@@ -84,19 +84,19 @@ export const lenses = [
     index: '01',
     name: 'Systems',
     question: 'Where should judgment sit?',
-    desc: 'How to see the decisions, workflows and feedback loops that actually run the business, redesign decision rights for abundant intelligence, and read the KPIs that show whether the change is working.',
+    desc: 'Look at how decisions actually get made in your company: the workflows and feedback loops that run it. Then redesign who decides what, now that intelligence is cheap, and watch the KPIs that tell you whether the change is working.',
   },
   {
     index: '02',
     name: 'People',
     question: 'Who becomes what?',
-    desc: 'How to map capability role by role and teach on your own data and workflows: the hands-on method behind Algoritma’s 5,000+ alumni and enterprise programmes. Skills need new roles to land in, or they evaporate.',
+    desc: 'Map what each role can do, then teach people on their own data and workflows. That’s the hands-on method behind Algoritma’s 5,000+ alumni and enterprise programmes. But skills need new roles to land in. Otherwise they evaporate.',
   },
   {
     index: '03',
     name: 'Agents',
     question: 'What should software do on its own?',
-    desc: 'How to scope agents, where human approval gates and audit trails belong, and why autonomy should grow only as trust is earned. Taught from daily practice, not slideware.',
+    desc: 'How to scope agents, where to put human approval gates and audit trails, and why an agent’s autonomy should grow only as fast as its trust is earned. Taught from doing it every day, not from slides.',
   },
 ];
 
@@ -129,7 +129,7 @@ export const offerings = [
     kind: 'Executive briefing',
     audience: 'Leaders, risk & compliance',
     format: 'Half-day or full-day',
-    desc: 'What agents can and cannot do yet, how autonomy should be earned in stages, and the governance, risk and metrics questions to ask before approving any agent programme. Taught through the autonomy ladder and real cases.',
+    desc: 'What agents can do now and what they can’t, why you should give them autonomy in stages, and the questions about governance, risk and metrics to ask before you approve any agent programme. Taught with the autonomy ladder and real cases.',
     outcome: 'Leaders who can judge agent proposals with confidence.',
   },
 ];
